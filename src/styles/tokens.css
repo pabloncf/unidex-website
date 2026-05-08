@@ -1,0 +1,197 @@
+/*
+ * UNIDEX Design System — Framer-inspired dark canvas
+ * Style guide: style-example/example.md
+ *
+ * Spacing base unit: 5px (per style guide)
+ * UNIDEX green (#16e0af) is the single chromatic accent,
+ * replacing Framer's accent-blue.
+ */
+
+:root {
+  /* ── Surfaces ────────────────────────────────────────── */
+  --canvas:          #030507;
+  --surface-1:       rgba(255, 255, 255, 0.035);
+  --surface-2:       rgba(255, 255, 255, 0.065);
+  --surface-1-solid: #090c10;
+  --surface-2-solid: #0f1318;
+
+  /* ── Accent — single chromatic signal (UNIDEX green) ── */
+  --accent:          #16e0af;
+  --accent-muted:    #8fe6ce;
+  --accent-dim:      rgba(22, 224, 175, 0.08);
+  --accent-border:   rgba(22, 224, 175, 0.14);
+  --accent-glow:     rgba(22, 224, 175, 0.18);
+
+  /* ── Ink ─────────────────────────────────────────────── */
+  --ink:             #ffffff;
+  --ink-muted:       rgba(255, 255, 255, 0.52);
+  --ink-secondary:   rgba(255, 255, 255, 0.68);
+  --ink-tertiary:    rgba(255, 255, 255, 0.38);
+
+  /* ── Hairlines ───────────────────────────────────────── */
+  --hairline:        rgba(255, 255, 255, 0.08);
+  --hairline-soft:   rgba(255, 255, 255, 0.05);
+
+  /* ── Gradient spotlight cards (UNIDEX brand palette) ─── */
+  --gradient-green:  linear-gradient(135deg, #051e18 0%, #0c3d2d 50%, #06281f 100%);
+  --gradient-teal:   linear-gradient(135deg, #041828 0%, #093348 50%, #051424 100%);
+  --gradient-deep:   linear-gradient(135deg, #080e1c 0%, #0e1e3e 50%, #07111c 100%);
+
+  /* ── Typography — Display (Outfit / GT Walsheim) ─────── */
+  /* Letter-spacing scales aggressively with size per style guide */
+  --display-xxl-size:     clamp(2.4rem, 5.2vw, 3.75rem);
+  --display-xxl-tracking: -0.052em;
+  --display-xl-size:      clamp(2rem, 4.2vw, 3.125rem);
+  --display-xl-tracking:  -0.042em;
+  --display-lg-size:      clamp(1.75rem, 3.2vw, 2.5rem);
+  --display-lg-tracking:  -0.036em;
+  --display-md-size:      clamp(1.375rem, 2.2vw, 1.875rem);
+  --display-md-tracking:  -0.025em;
+
+  /* ── Typography — Body (Inter Variable) ─────────────── */
+  --body-lg:   1.125rem; /* 18px */
+  --body:      0.9375rem; /* 15px */
+  --body-sm:   0.875rem;  /* 14px */
+  --caption:   0.8125rem; /* 13px */
+  --micro:     0.75rem;   /* 12px */
+  --eyebrow:   0.72rem;
+  --eyebrow-tracking: 0.28em;
+
+  /* ── Spacing (5px base) ──────────────────────────────── */
+  --space-hair:    1px;
+  --space-xxs:     4px;
+  --space-xs:      8px;
+  --space-sm:      12px;
+  --space-md:      15px;
+  --space-lg:      20px;
+  --space-xl:      30px;
+  --space-xxl:     40px;
+  --space-section: 96px;
+
+  /* ── Border radius ───────────────────────────────────── */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   15px;
+  --radius-xl:   20px;
+  --radius-xxl:  30px;
+  --radius-pill: 9999px;
+  --radius-full: 9999px;
+
+  /* ── Elevation ───────────────────────────────────────── */
+  --shadow-float:   0 0.5px 0 rgba(255,255,255,0.10), 0 10px 30px rgba(0,0,0,0.25);
+  --shadow-focus:   0 0 0 1px rgba(22, 224, 175, 0.35);
+  --shadow-card:    0 18px 50px rgba(0,0,0,0.18);
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --ease-spring:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:  150ms;
+  --duration-base:  250ms;
+  --duration-slow:  500ms;
+}
+
+/* ── Font assignments ────────────────────────────────────── */
+
+body {
+  font-family: 'Inter', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /*
+   * OpenType features per style guide:
+   * cv01 (alt "1"), cv05 (alt "g"), cv09 (alt "i"/"l"), cv11 (alt "0"),
+   * ss03, ss07 stylistic sets, dlig discretionary ligatures
+   */
+  font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07", "dlig";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: 'Outfit', 'Mona Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "ss03";
+}
+
+/* ── Focus ring ──────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-md);
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
+
+/* ── Range input ─────────────────────────────────────────── */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--hairline);
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px var(--accent-dim);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+/* ── Selection ───────────────────────────────────────────── */
+
+::selection {
+  background: rgba(22, 224, 175, 0.20);
+  color: var(--ink);
+}
+
+/* ── Below-fold rendering optimisation ──────────────────── */
+/*
+ * Skip layout/paint for sections that are off-screen.
+ * The browser will still reserve the intrinsic size (contain-intrinsic-size)
+ * so the scrollbar doesn't jump when sections enter the viewport.
+ */
+#industries,
+#process,
+#case-studies,
+#roi-calculator,
+#pricing,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
